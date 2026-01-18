@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Anh 2 - Gia Đình Nhỏ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset và Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(180deg, #FFF0F7 0%, #FFE6F2 100%);
+            color: #8A4B7C;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* Container chính */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Phần 1: Giới thiệu chính */
+        .intro-section {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF8FAB 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(139, 69, 19, 0.3);
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+        
+        /* Phần 2: Phụ đề */
+        .subtitle-section {
+            background: linear-gradient(135deg, #FFD1E0 0%, #FFB6C1 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 900px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.2);
+        }
+        
+        .cloud {
+            position: absolute;
+            font-size: 50px;
+            color: white;
+            opacity: 0.8;
+            animation: cloudFloat 6s infinite ease-in-out;
+        }
+        
+        .cloud-1 { left: 5%; top: 20%; animation-delay: 0s; }
+        .cloud-2 { right: 8%; top: 40%; animation-delay: 2s; }
+        .cloud-3 { left: 10%; bottom: 20%; animation-delay: 4s; }
+        
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            33% { transform: translateX(10px) translateY(-5px); }
+            66% { transform: translateX(-5px) translateY(5px); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #8A4B7C;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        .members-list {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            color: #FF6B9D;
+            font-weight: 500;
+            margin-top: 20px;
+            border: 2px dashed #FF8FAB;
+        }
+        
+        /* Phần 3: Nội dung chính */
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .discover-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #FFE6F2 0%, #FFD1E0 100%);
+            border-radius: 20px;
+        }
+        
+        .discover-text {
+            font-size: 1.8rem;
+            color: #FF6B9D;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .paper-plane {
+            font-size: 50px;
+            cursor: pointer;
+            animation: planeFly 4s infinite ease-in-out;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        @keyframes planeFly {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(20px) rotate(10deg); }
+            50% { transform: translateX(0) rotate(0deg); }
+            75% { transform: translateX(-20px) rotate(-10deg); }
+        }
+        
+        /* Các mục */
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.15);
+            border: 1px solid #FFD1E0;
+        }
+        
+        .section-title {
+            color: #FF6B9D;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF6B9D, #FFD1E0);
+            border-radius: 2px;
+        }
+        
+        .general-info {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #666;
+            text-align: justify;
+            padding: 20px;
+            background: #FFF8FA;
+            border-radius: 15px;
+            border-left: 5px solid #FF8FAB;
+        }
+        
+        /* Grid cho cá nhân */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #FFE6F2;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+        }
+        
+        .member-photo {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .member-card:hover .member-photo img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .member-name {
+            color: #FF6B9D;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .member-fact {
+            color: #8A4B7C;
+            font-size: 0.9rem;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        
+        /* Grid cho tập thể */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.2);
+            transition: transform 0.3s ease;
+            border: 2px solid #FFE6F2;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-photo {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .event-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card:hover .event-photo img {
+            transform: scale(1.1);
+        }
+        
+        .event-info {
+            padding: 20px;
+        }
+        
+        .event-name {
+            color: #FF6B9D;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .event-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Nút tiếp tục khám phá */
+        .continue-explore {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .continue-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B9D, #FF8FAB);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            cursor: pointer;
+            border: none;
+            margin-bottom: 10px;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+        
+        /* Phần Facebook */
+        .facebook-section {
+            text-align: center;
+            margin: 50px auto;
+            padding: 40px;
+            max-width: 800px;
+            background: linear-gradient(135deg, rgba(255, 230, 242, 0.9), rgba(255, 209, 224, 0.9));
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .facebook-text {
+            font-size: 1.4rem;
+            color: #FF6B9D;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        .facebook-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1877F2, #0D5FD9);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(24, 119, 242, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .facebook-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(24, 119, 242, 0.4);
+            background: linear-gradient(135deg, #0D5FD9, #1877F2);
+        }
+        
+        .facebook-btn:active {
+            transform: translateY(0);
+        }
+        
+        .fb-icon {
+            margin-right: 12px;
+            font-size: 1.3rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .facebook-note {
+            margin-top: 15px;
+            color: #8A4B7C;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FAB 100%);
+            border-radius: 25px 25px 0 0;
+            color: white;
+        }
+        
+        .footer-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .footer-subtext {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Phần kết */
+        .conclusion-section {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FAB 100%);
+            padding: 50px 40px;
+            border-radius: 25px;
+            margin-top: 50px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+        }
+        
+        .conclusion-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .members-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+            
+            .discover-text {
+                font-size: 1.5rem;
+            }
+            
+            .facebook-text {
+                font-size: 1.2rem;
+            }
+            
+            .facebook-btn {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.6rem;
+            }
+            
+            .cloud {
+                font-size: 35px;
+            }
+            
+            .paper-plane {
+                font-size: 40px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .facebook-section {
+                padding: 25px 20px;
+                margin: 30px auto;
+            }
+            
+            .continue-btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Phần 1: Giới thiệu chính -->
+        <section class="intro-section">
+            <h1 class="main-title">
+                Chào mừng thầy và các bạn đến với chiếc giao diện xinh iu về tập thể lớp 12 Anh 2
+            </h1>
+        </section>
+        
+        <!-- Phần 2: Phụ đề -->
+        <section class="subtitle-section">
+            <div class="cloud cloud-1">☁️</div>
+            <div class="cloud cloud-2">☁️</div>
+            <div class="cloud cloud-3">☁️</div>
+            
+            <p class="subtitle">
+                Đây là dự án Tin học lập trang web về tập thể lớp do nhóm 4 chúng mình thực hiện.
+            </p>
+            
+            <div class="members-list"> 
+                Nhóm 4 chúng mình gồm có: Như Ý, Thảo My, Diễm My, Phương Linh, Ánh Dương, Hải My, Nhật Lam, Mỹ Uyên, Bảo Ngọc
+            </div>
+        </section>
+        
+        <!-- Phần 3: Nội dung chính -->
+        <section class="main-content">
+            <div class="discover-section">
+                <p class="discover-text">
+                    Hãy cùng chúng mình khám phá những nhân tố bí ẩn trong lớp 12 Anh 2 nhé
+                </p>
+                <div class="paper-plane" onclick="scrollToSection('general')">✈️</div>
+            </div>
+            
+            <!-- Mục giới thiệu chung -->
+            <div class="section" id="general">
+                <h2 class="section-title">Giới Thiệu Chung</h2>
+                <div class="general-info">
+                    Lớp chúng mình thuộc thế hệ học sinh khoá 34, tập hợp 36 cá nhân với màu sắc độc đáo, riêng biệt. 
+                    Những "bạn nhỏ loi nhoi" này còn được dẫn dắt bởi hai người cô đặc biệt trong suốt gần 3 năm qua, 
+                    và đó chính là Mrs. Hằng and Mrs. Kiều - những mama tối cao của lớp. Bên cạnh đó, không thể không nhắc đến 
+                    những gương mặt cũng quyền lực không kém chính là Ánh Dương - lớp trưởng, Nhật Lam - bí thư, 
+                    Đức Tú - lớp phó học tập, và Bá Hưng - lớp phó lao động. Và để tìm hiểu sâu hơn về tập thể chúng mình, 
+                    mời mọi người tiến đến phần tiếp theo của trang web nheee.
+                </div>
+                <div class="continue-explore">
+                    <button class="continue-btn" onclick="scrollToSection('members')">
+                        ✈️ Tiếp tục khám phá
+                    </button>
+                    <small>(Click để xem thành viên lớp)</small>
+                </div>
+            </div>
+            
+            <!-- Mục cá nhân (36 thành viên) -->
+            <div class="section" id="members">
+                <h2 class="section-title">Thành Viên Lớp</h2>
+                <p style="text-align: center; color: #8A4B7C; margin-bottom: 30px;">
+                    36 gương mặt đáng yêu của lớp 12 Anh 2
+                </p>
+                
+                <div class="members-grid">
+                    <!-- Thành viên 1: Bùi Ngọc Gia Hân -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/whgPXdkR/B-u-i-Ng-c-Gia-H-n-h-c-b-e2.jpg" 
+                                 alt="Bùi Ngọc Gia Hân">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Bùi Ngọc Gia Hân</div>
+                            <div class="member-fact">"Học bá E2"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 2: Hà Hoàng Trà My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/Ng1qrSXH/H-Ho-ng-Tr-My-r-mi-n-n-bita.jpg" 
+                                 alt="Hà Hoàng Trà My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Hà Hoàng Trà My</div>
+                            <div class="member-fact">"doremi nè nôbita"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 3: Hồ Vũ Nhật Lam -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/tjyW8mn/H-V-Nh-t-Lam-b-n-b-th-a-di-n-ng.jpg" 
+                                 alt="Hồ Vũ Nhật Lam">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Hồ Vũ Nhật Lam</div>
+                            <div class="member-fact">"Bí thư đa di năng"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 4: Huỳnh Ngọc Khánh Linh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/M5BVqW9F/Hu-nh-Ng-c-Kh-nh-Linh-th-ch-m-u-h-m.jpg" 
+                                 alt="Huỳnh Ngọc Khánh Linh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Huỳnh Ngọc Khánh Linh</div>
+                            <div class="member-fact">"thíc màu hằm"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 5: Lê Đặng Mỹ Linh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/DBYmyS0/L-ng-M-Linh-gi-ng-c-i-kh-hi-u.jpg" 
+                                 alt="Lê Đặng Mỹ Linh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Lê Đặng Mỹ Linh</div>
+                            <div class="member-fact">"giọng cười khó hiểu"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 6: Lê Ngọc My My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/ccxy2L7b/L-Ng-c-My-My-b-ch-nguy-t-quang-12-E2.jpg" 
+                                 alt="Lê Ngọc My My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Lê Ngọc My My</div>
+                            <div class="member-fact">"bạch nguyệt quang của chúng tớ"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 7: Lê Ngọc Trà My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/Xk2wcTSC/L-Ng-c-Tr-My-ng-i-gi-u-nh-t-l-p.jpg" 
+                                 alt="Lê Ngọc Trà My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Lê Ngọc Trà My</div>
+                            <div class="member-fact">"người 'giàu' nhất lớp"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 8: Lê Nguyệt Minh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/tT388pmX/L-Nguy-t-Minh-c-n-ng-than-gi.jpg" 
+                                 alt="Lê Nguyệt Minh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Lê Nguyệt Minh</div>
+                            <div class="member-fact">"cô nàng than giữ"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 9: Nguyễn Bảo Hân -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/yFZqK1MM/Nguy-n-B-o-H-n-u-c-ng-l-gi-ng.jpg" 
+                                 alt="Nguyễn Bảo Hân">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Bảo Hân</div>
+                            <div class="member-fact">"đâu cũng là giường, đặt đâu nằm đấy"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 10: Nguyễn Hoàng Phương Linh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/W4k2b56J/Nguy-n-Ho-ng-Ph-ng-Linh-m-c-ng-ngh-th-ch-h-c-tin.jpg" 
+                                 alt="Nguyễn Hoàng Phương Linh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Hoàng Phương Linh</div>
+                            <div class="member-fact">"mù công nghệ nhưn iu môn tin"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 11: Nguyễn Mỹ Duyên -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/5hLNwLpF/Nguy-n-M-Duy-n-c-n-ng-si-u-d-o.jpg" 
+                                 alt="Nguyễn Mỹ Duyên">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Mỹ Duyên</div>
+                            <div class="member-fact">"cô nàng kẹo kéo"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 12: Nguyễn Ngọc Trà Giang -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/0Vdc2j5f/Nguy-n-Ng-c-Tr-Giang-c-n-ng-i-u.jpg" 
+                                 alt="Nguyễn Ngọc Trà Giang">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Ngọc Trà Giang</div>
+                            <div class="member-fact">"Cô nàng điệu đà"</div>
+                        </div>
+                    </div>
+                    
+                     <!-- Thành viên 13: Nguyễn Như Mai -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/rKssZzfC/Nh-Mai.jpg" 
+                                 alt="Nguyễn Như Mai" >
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Như Mai</div>
+                            <div class="member-fact">"Học bá đời thực"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 14: Phạm Hoàng Thảo My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/7tg1DGDK/Ph-m-Ho-ng-Th-o-My-chi-n-th-n-Ho-h-c.jpg" 
+                                 alt="Phạm Hoàng Thảo My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Phạm Hoàng Thảo My</div>
+                            <div class="member-fact">"Chiến thần hóa chất"</div>
+                        </div>
+                    </div>
+                    <!-- Thành viên 15: Phùng Sĩ Đạt -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/gXLRp7f/Ph-ng-S-t-s-ng-m-i-v-i-To-n-h-c.jpg" 
+                                 alt="Phùng Sĩ Đạt">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Phùng Sĩ Đạt</div>
+                            <div class="member-fact">"sống mãi với Toán học"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 16: Trần Hồ Ánh Dương -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/pB51Wcjd/Tr-n-H-nh-D-ng-l-p-tr-ng-si-u-tr-ch-nhi-m.jpg" 
+                                 alt="Trần Hồ Ánh Dương">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Trần Hồ Ánh Dương</div>
+                            <div class="member-fact">"Lớp trưởng siêu trách nhiệm"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 17: Trần Uyên Minh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/sv7dHNDJ/Tr-n-Uy-n-Minh-con-nh-ng-i-ta-ch-nh-hi-u.jpg" 
+                                 alt="Trần Uyên Minh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Trần Uyên Minh</div>
+                            <div class="member-fact">"Con nhà người ta chính hiệu"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 18: Hồ Bá Hưng -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/bg72dmnn/H-B-H-ng-Vi-t-ki-u-v-Qu-ng-Ng-i.avif" 
+                                 alt="Hồ Bá Hưng">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Hồ Bá Hưng</div>
+                            <div class="member-fact">"Việt kiều về quê"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 19: Đoàn Nguyễn Như Quỳnh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/WWYjQMxr/Nh-Qu-nh-c-g-i-v-i-b-n-tay-i-u-ngh-t-o-n-n-nh-ng-b-c-ch-n-dung-ngh-thu-t.jpg" 
+                                 alt="Đoàn Nguyễn Như Quỳnh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Đoàn Nguyễn Như Quỳnh</div>
+                            <div class="member-fact">"Người với bàn tay điêu nghệ tạo nên những bức chân dung nghệ thuật"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 20: Trần Nữ Mai Thy -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/hJ3fbYnM/Mai-Thy-l-c-l-n-n-di-n-l-kh-ng-ai-nh-n-ra.jpg" 
+                                 alt="Trần Nữ Mai Thy">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Trần Nữ Mai Thy</div>
+                            <div class="member-fact">"Lúc lên đồ ăn diện là không ai nhận ra"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 21: Võ Hoàng Hiểu Nguyên -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/XTn9Q4s/Hi-u-Nguy-n-g-i-i-u-v-th-ch-son-m-i-m-i-l-c-m-i-n-i-Copy-2.jpg" 
+                                 alt="Võ Hoàng Hiểu Nguyên">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Võ Hoàng Hiểu Nguyên</div>
+                            <div class="member-fact">"Gái điệu và thích son môi mọi lúc mọi nơi"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 22: Tạ Thị Bảo Ngọc -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/DfcWSTVt/T-Th-B-o-Ng-c-c-n-ng-n-ng-ng-gi-i-th-thao-Copy.jpg" 
+                                 alt="Tạ Thị Bảo Ngọc">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Tạ Thị Bảo Ngọc</div>
+                            <div class="member-fact">"Năng động, giỏi thể thao"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 23: Vương Thị Ý Nguyện -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/Fk2tbsRf/Nguy-n-c-n-ng-t-n-i-hay-ch-i-game.jpg" 
+                                 alt="Vương Thị Ý Nguyện">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Vương Thị Ý Nguyện</div>
+                            <div class="member-fact">"Trầm tính, ít nói và rất thích chơi game"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 24: Võ Hải My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/vCn7VS1k/H-i-My-t-nh-y-u-m-nh-li-t-v-i-chi-c-o-gi-m-u-h-ng.jpg" 
+                                 alt="Võ Hải My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Võ Hải My</div>
+                            <div class="member-fact">"Tình yêu mãnh liệt với chiếc áo gió màu hồng"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 25: Dương ĐỗTuệ Tâm -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/zhRkLcyD/Tu-T-m-T-m-hay-l-i-nh-ng-T-m-y-u-Anh-b-ng-c-c-i-t-m.jpg" 
+                                 alt="Dương Đỗ Tuệ Tâm">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Dương Đỗ Tuệ Tâm</div>
+                            <div class="member-fact">"'Tâm' hay lười nhưng 'Tâm' yêu 'Anh' bằng cả cái 'tâm'"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 26: Lê Phạm Mỹ Uyên -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/nq8SyFrQ/M-Uy-n-ti-u-ti-u-m-c-ng-t-n-t-n.jpg" 
+                                 alt="Lê Phạm Mỹ Uyên">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Lê Phạm Mỹ Uyên</div>
+                            <div class="member-fact">"'Tếu tếu' mà cũng 'tẻn tẻn'"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 27: Nguyễn Quỳnh Như -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/G4JQ59VY/Qu-nh-Nh-Y-u-Anh-y-L-tr.jpg" 
+                                 alt="Nguyễn Quỳnh Như">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Quỳnh Như</div>
+                            <div class="member-fact">"Yêu 'Anh' đầy 'Lí' trí"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 28: Nguyễn Phương Hà Nhi -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/TqNHHp3X/H-Nhi-c-n-ng-t-c-xo-n-c-t-nh.jpg" 
+                                 alt="Nguyễn Phương Hà Nhi">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Nguyễn Phương Hà Nhi</div>
+                            <div class="member-fact">"Cô nàng tóc xoăn cá tính"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 29: Phạm Doãn Vân Quỳnh -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/cSPMmxjq/V-n-Qu-nh-c-n-ng-n-i-t-m-hay-c-i.jpg" 
+                                 alt="Phạm Doãn Vân Quỳnh">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Phạm Doãn Vân Quỳnh</div>
+                            <div class="member-fact">"Cô nàng nội tâm hay cười"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 30: Trương Nguyễn Gia Trang -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/35jvyStd/Gia-Trang-c-i-gi-ng-ng-iu-nghe-l-mu-n-iu-1.jpg" 
+                                 alt="Trương Nguyễn Gia Trang">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Trương Nguyễn Gia Trang</div>
+                            <div class="member-fact">"Cái giọng 'đáng iu', nghe là muốn 'iu'"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 31: Đặng Như Ý -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/HTyPxmW5/Nh-girl-n-y-h-i-b-nghi-m-t-c.jpg" 
+                                 alt="Đặng Như Ý">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Đặng Như Ý</div>
+                            <div class="member-fact">"Girl này hơi bị nghiêm túc"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 32: Bùi Nguyễn Thu Phương -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/0yqjxWGC/Thu-Ph-ng-c-n-ng-a-t-i-t-h-t-n-nh-y.jpg" 
+                                 alt="Bùi Nguyễn Thu Phương">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Bùi Nguyễn Thu Phương</div>
+                            <div class="member-fact">"Cô nàng đa tài từ hát đến nhảy"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 33: Võ Huỳnh Diễm My -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/mCWhzR0d/Di-m-My-c-s-n-ch-p-h-nh-l-chu-m-1.jpg" 
+                                 alt="Võ Huỳnh Diễm My">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Võ Huỳnh Diễm My</div>
+                            <div class="member-fact">"Đặc sản chụp hình là 'chu mỏ'"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 34: Võ Đức Tú -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/Kj3nBQzN/V-c-T.jpg" 
+                                 alt="Võ Đức Tú">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Võ Đức Tú</div>
+                            <div class="member-fact">"Không câu hỏi nào về lịch sử có thể làm khó bạn"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 35: Trần Ngọc Hân Nhiên -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <img src="https://i.ibb.co/G4Z64zxH/H-n-Nhi-n.jpg" 
+                                 alt="Trần Ngọc Hân Nhiên">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Trần Ngọc Hân Nhiên</div>
+                            <div class="member-fact">"Trầm nhưng giỏi ngầm"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thành viên 36: Bùi Nguyễn Anh Phúc -->
+                    <div class="member-card">
+                        <div class="member-photo">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #FFD1E0, #FF8FAB);display:flex;align-items:center;justify-content:center;color:white;font-size:40px;">
+                                👤
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Bùi Nguyễn Anh Phúc</div>
+                            <div class="member-fact">"bặt vô âm tín"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="continue-explore">
+                    <button class="continue-btn" onclick="scrollToSection('events')">
+                        ✈️ Xem hoạt động tập thể
+                    </button>
+                    <small>(Click để xem các sự kiện đáng nhớ)</small>
+                </div>
+            </div>
+            
+            <!-- Mục tập thể (15 sự kiện) - Sắp xếp theo thời gian -->
+            <div class="section" id="events">
+                <h2 class="section-title">Hoạt Động Tập Thể</h2>
+                <p style="text-align: center; color: #8A4B7C; margin-bottom: 30px;">
+                    15 kỷ niệm đáng nhớ cùng nhau (sắp xếp theo thời gian)
+                </p>
+                
+                <div class="events-grid">
+                    <!-- Sự kiện 1: Offline đầu tiên - 2023 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/hJTCrfMz/Offline-u-ti-n-2023.jpg" 
+                                 alt="Offline đầu tiên 2023">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Offline đầu tiên - 2023</div>
+                            <div class="event-desc">Buổi offline đầu tiên đầy kỷ niệm, gắn kết các thành viên mới</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 2: Halloween 2023 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/bgL2yFgW/Halloween-2023-H-c-hay-b-ch-c.jpg" 
+                                 alt="Halloween 2023">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Halloween 2023</div>
+                            <div class="event-desc">Học hay bị chọc - Một đêm Halloween đáng nhớ với nhiều trò chơi thú vị</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 3: 20/10/2023 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/vxgkn00R/20-10-2023-1.jpg" 
+                                 alt="20/10/2023">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">20/10/2023</div>
+                            <div class="event-desc">Ngày Phụ nữ Việt Nam với những hoạt động ý nghĩa dành cho các bạn nữ trong lớp</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 4: 20/10/2023 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/svkXcxzY/20-10-2023.jpg" 
+                                 alt="20/10/2023">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Kỷ niệm 20/10/2023</div>
+                            <div class="event-desc">Kỷ niệm Ngày Phụ nữ Việt Nam với những món quà ý nghĩa</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 5: Xmas 2023 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/whLJTVLG/Xmas-2023-Santa-give-me-E2.jpg" 
+                                 alt="Xmas 2023">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Xmas 2023 - Santa, give me E2</div>
+                            <div class="event-desc">Giáng sinh ấm áp với những món quà ý nghĩa và không khí lễ hội rộn ràng</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 6: Offline lần 2 - 2024 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/sdjPj9R7/Offline-l-n-2-2024.jpg" 
+                                 alt="Offline lần 2 - 2024">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Offline lần 2 - 2024</div>
+                            <div class="event-desc">Tiếp nối những kỷ niệm đẹp, gắn kết thêm tình bạn sau một năm học</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 7: LK's Day 2024 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/gFZQXpK0/LK-s-Day-2024.jpg" 
+                                 alt="Lk's Day 2024">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">LK's Day 2024</div>
+                            <div class="event-desc">Ngày hội đặc biệt của trường Lê Khiết với nhiều hoạt động sôi nổi</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 8: LK's Day 2 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/fzHZP0jD/LK-s-Day-2.jpg" 
+                                 alt="LK's Day 2">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">LK's Day - Hoạt động ngoại khóa</div>
+                            <div class="event-desc">Tiếp nối ngày hội ý nghĩa với các tiết mục văn nghệ đặc sắc</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 9: Trung thu 2024 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/tP37crxD/Trung-thu-2024.jpg" 
+                                 alt="Trung thu 2024">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Trung thu 2024</div>
+                            <div class="event-desc">Đêm trăng rằm ấm áp bên bạn bè với bánh trung thu và đèn lồng</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 10: 8/3 - 2025 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/G4S01SZ5/8-3-Ng-y-c-a-nh-ng-o-hoa.jpg" 
+                                 alt="8/3 - Ngày của những đoá hoa">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">8/3 - Ngày của những đoá hoa</div>
+                            <div class="event-desc">Ngày Quốc tế Phụ nữ đáng nhớ với những bông hoa và lời chúc ngọt ngào</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 11: 20/11 - 2024 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/jPZJKBfm/20-11-C-gi-o-em-num-b-oan.jpg" 
+                                 alt="20/11 - Cô giáo em num bờ oan">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">20/11 - Cô giáo em num bờ oan</div>
+                            <div class="event-desc">Ngày Nhà giáo Việt Nam đầy ắp yêu thương và lòng biết ơn</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 12: Đá banh 2025 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/1JGnHt84/banh-2025-Gi-i-Nh-t-trong-l-ng-ng-i-h-m-m.jpg" 
+                                 alt="Đá banh 2025">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Đá banh 2025</div>
+                            <div class="event-desc">Giải Nhất trong lòng người hâm mộ - Thể hiện tinh thần đồng đội xuất sắc</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 13: Tổng kết 24-25 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/xKD1Mxdd/T-ng-k-t-24-25.jpg" 
+                                 alt="Tổng kết 24-25">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Tổng kết 24-25</div>
+                            <div class="event-desc">Buổi tổng kết năm học đầy cảm xúc, nhìn lại chặng đường đã qua</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 14: Trung thu 2025 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/zDBG3Wr/Trung-thu-2025.jpg" 
+                                 alt="Trung thu 2025">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Trung thu 2025</div>
+                            <div class="event-desc">Trung thu cuối cùng cùng lớp - Đầy ắp kỷ niệm và lưu luyến</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sự kiện 15: Offline cuối 2025 -->
+                    <div class="event-card">
+                        <div class="event-photo">
+                            <img src="https://i.ibb.co/LDnrcbcS/Offline-cu-i-2025.jpg" 
+                                 alt="Offline cuối 2025">
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">Offline cuối 2025</div>
+                            <div class="event-desc">Buổi gặp mặt cuối cùng trước khi tốt nghiệp - Đầy cảm xúc và kỷ niệm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Phần kết -->
+        <section class="conclusion-section">
+            <h2 class="section-title" style="color: white; border-bottom: none;">Lời Nhắn Nhủ</h2>
+            <div class="conclusion-text">
+                12E2 thân mến, chỉ còn ít lâu nữa thôi, chúng ta sẽ phải nói lời chia tay với mái trường thân thương, 
+                với thầy cô và với những gương mặt bạn bè đã đồng hành cùng ta trong suốt 3 năm qua. Dẫu hành trình phía trước 
+                mỗi người một hướng, xin hãy luôn nhớ rằng chúng ta đã từng bước vào đời nhau ở độ tuổi ngây thơ và đẹp đẽ nhất - 
+                những năm tháng lưng chừng tuổi 16, 17. Chúc cho mỗi chúng ta sau này chân cứng đá mềm, đủ bản lĩnh để đi đến cùng 
+                con đường mình đã chọn, dù gió ngược hay nắng gắt vẫn không ngừng tiến bước. Và nếu một ngày nào đó có ngoảnh đầu 
+                nhìn lại, mong rằng ta sẽ mỉm cười thật khẽ, vì trong vùng ký ức ấy, chúng ta đã từng có nhau và cùng nhau trưởng thành.
+            </div>
+        </section>
+        
+        <!-- Phần Facebook -->
+        <div class="facebook-section">
+            <p class="facebook-text">
+                Để tìm hiểu thêm về Đại gia đình siu đáng yêu này, các bạn có thể ghé qua page của lớp
+            </p>
+            <a href="https://www.facebook.com/profile.php?id=100095432710018&sk=about&locale=vi_VN" 
+               target="_blank" class="facebook-btn">
+                <span class="fb-icon">📘</span> E2K34 - Nơi tinh hoa hội tụ
+            </a>
+            <p class="facebook-note">(Click để mở trong tab mới)</p>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-text">Lớp 12 Anh 2 - Trường THPT Chuyên Lê Khiết</div>
+            <div class="footer-subtext">Made by Nhóm 4 - Môn Tin Học</div>
+        </footer>
+    </div>
+
+    <script>
+        // Chức năng máy bay giấy
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // Hiệu ứng máy bay
+            const plane = document.querySelector('.paper-plane');
+            if (plane) {
+                plane.style.animation = 'none';
+                setTimeout(() => {
+                    plane.style.animation = 'planeFly 4s infinite ease-in-out';
+                }, 100);
+            }
+        }
+        
+        // Thêm hiệu ứng khi scroll
+        window.addEventListener('scroll', function() {
+            const clouds = document.querySelectorAll('.cloud');
+            const scrollPosition = window.scrollY;
+            
+            clouds.forEach((cloud, index) => {
+                const speed = 0.5 + (index * 0.1);
+                cloud.style.transform = `translateY(${scrollPosition * speed * 0.1}px)`;
+            });
+        });
+        
+        // Hiệu ứng cho card khi xuất hiện
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Áp dụng cho tất cả card
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.member-card, .event-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Kiểm tra ảnh load được không
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.style.border = '2px solid #FF6B9D';
+                    this.parentElement.innerHTML = `
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg, #FFD1E0, #FF8FAB);display:flex;align-items:center;justify-content:center;color:white;font-size:40px;">
+                            📸
+                        </div>`;
+                };
+            });
+            
+            // Hiệu ứng cho nút Facebook
+            const fbBtn = document.querySelector('.facebook-btn');
+            fbBtn.addEventListener('mouseenter', () => {
+                fbBtn.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            fbBtn.addEventListener('mouseleave', () => {
+                fbBtn.style.transform = 'translateY(0) scale(1)';
+            });
+            
+            // Hiệu ứng cho nút tiếp tục khám phá
+            const continueBtns = document.querySelectorAll('.continue-btn');
+            continueBtns.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.transform = 'translateY(-3px) scale(1.05)';
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
